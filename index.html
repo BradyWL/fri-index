@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>恐惧收租指数 FRI V1.0</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f9f9f9;padding:20px;max-width:700px;margin:40px auto}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px #00000010}
+h1{font-size:24px;margin-bottom:6px}
+h2{font-size:16px;color:#666;margin-bottom:20px}
+.selector{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:16px;margin-bottom:20px}
+.result{display:none;margin-top:20px}
+.fri-score{font-size:32px;font-weight:700;margin:10px 0}
+.badge{padding:4px 10px;border-radius:6px;color:#fff;font-size:14px;font-weight:500;display:inline-block}
+.badge.extreme{background:#be123c}
+.badge.high{background:#dc2626}
+.badge.mid{background:#f59e0b}
+.badge.low{background:#16a34a}
+.badge.tiny{background:#666}
+.items{display:flex;gap:16px;margin:16px 0;flex-wrap:wrap}
+.item{flex:1;min-width:100px}
+.item .name{font-size:14px;color:#666}
+.item .val{font-size:18px;font-weight:600}
+.desc{margin-top:16px;line-height:1.6;color:#333}
+.foot{margin-top:30px;font-size:12px;color:#999;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>恐惧收租指数 FRI</h1>
+<h2>Fear Rent Index · 官方查询工具 V1.0</h2>
+
+<select class="selector" id="p">
+<option value="">请选择平台</option>
+<option value="tiktok">TikTok（创作者端）</option>
+<option value="mp">微信公众号</option>
+<option value="ins">Instagram</option>
+<option value="xiaohongshu">小红书</option>
+<option value="wechat">微信个人号</option>
+<option value="x">X（原Twitter）</option>
+<option value="youtube">YouTube</option>
+<option value="bilibili">B站</option>
+<option value="mastodon">Mastodon</option>
+</select>
+
+<div class="result" id="res">
+<div class="fri-score" id="fri"></div>
+<div class="badge" id="badge"></div>
+<div class="items">
+<div class="item"><div class="name">FMI 恐惧制造</div><div class="val" id="fmi"></div></div>
+<div class="item"><div class="name">RMD 解药垄断</div><div class="val" id="rmd"></div></div>
+<div class="item"><div class="name">ULD 用户锁定</div><div class="val" id="uld"></div></div>
+</div>
+<div class="desc" id="desc"></div>
+</div>
+
+<div class="foot">
+© 2026 Wen Shiyu · 怕的政治经济学<br>
+SSRN：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6595544<br>
+FRI V1.0 可验证 · 可复用 · 可引用
+</div>
+</div>
+
+<script>
+const d={
+tiktok:{fri:32.3,lev:"extreme",txt:"极高恐惧收租",fmi:9,rmd:9,uld:8,desc:"TikTok通过限流、封号、爆款焦虑制造恐惧，垄断流量与保护服务，创作者粉丝不可迁移，属于典型云佃农模式。"},
+mp:{fri:30.3,lev:"high",txt:"高恐惧收租",fmi:7,rmd:9,uld:9,desc:"微信公众号以删文、限流、流量垄断制造恐惧，粉丝与阅读量完全锁死，作者高度依赖平台生态。"},
+ins:{fri:29.6,lev:"high",txt:"高恐惧收租",fmi:8,rmd:8,uld:8,desc:"Instagram通过焦虑社交、曝光压力制造恐惧，账号权重与流量由平台垄断，用户关系不可迁移。"},
+xiaohongshu:{fri:28.4,lev:"high",txt:"高恐惧收租",fmi:8,rmd:7,uld:8,desc:"小红书以焦虑种草、流量焦虑、违规风险制造恐惧，商业变现高度依赖平台。"},
+wechat:{fri:28.0,lev:"high",txt:"高恐惧收租",fmi:4,rmd:10,uld:10,desc:"微信个人号几乎不主动制造恐惧，但垄断全部社交关系与数字身份，离开即社交死亡，锁定深度满分。"},
+x:{fri:25.9,lev:"mid",txt:"中高恐惧收租",fmi:7,rmd:7,uld:7,desc:"X以争议内容、热度算法驱动情绪，但用户迁移成本中等，垄断性弱于封闭平台。"},
+youtube:{fri:24.4,lev:"mid",txt:"中等恐惧收租",fmi:6,rmd:7,uld:7,desc:"YouTube以推荐算法制造焦虑，但内容生态相对开放，垄断强度中等。"},
+bilibili:{fri:20.7,lev:"low",txt:"低恐惧收租",fmi:5,rmd:6,uld:7,desc:"B站内容氛围克制，恐惧制造较弱，用户锁定中等，属于低收租平台。"},
+mastodon:{fri:6.2,lev:"tiny",txt:"极低恐惧收租",fmi:2,rmd:1,uld:2,desc:"去中心化平台，不制造恐惧、不解药垄断、数据可迁移，是目前最接近无收租的社交模式。"}
+};
+document.getElementById("p").addEventListener("change",function(){
+const v=this.value;
+if(!v){document.getElementById("res").style.display="none";return;}
+const t=d[v];
+document.getElementById("fri").textContent="FRI = "+t.fri;
+document.getElementById("badge").className="badge "+t.lev;
+document.getElementById("badge").textContent=t.txt;
+document.getElementById("fmi").textContent=t.fmi;
+document.getElementById("rmd").textContent=t.rmd;
+document.getElementById("uld").textContent=t.uld;
+document.getElementById("desc").textContent=t.desc;
+document.getElementById("res").style.display="block";
+});
+</script>
+</body>
+</html>
