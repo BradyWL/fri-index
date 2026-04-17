@@ -23,6 +23,7 @@ h2{font-size:16px;color:#666;margin-bottom:20px}
 .item .name{font-size:14px;color:#666}
 .item .val{font-size:18px;font-weight:600}
 .desc{margin-top:16px;line-height:1.6;color:#333}
+.foot-ext{margin-top:36px;padding-top:24px;border-top:1px solid #eee;font-size:14px;line-height:1.7;color:#444;}
 .foot{margin-top:30px;font-size:12px;color:#999;line-height:1.5}
 </style>
 </head>
@@ -34,6 +35,7 @@ h2{font-size:16px;color:#666;margin-bottom:20px}
 <select class="selector" id="p">
 <option value="">请选择平台</option>
 <option value="tiktok">TikTok（创作者端）</option>
+<option value="douyin">抖音（创作者端）</option>
 <option value="mp">微信公众号</option>
 <option value="ins">Instagram</option>
 <option value="xiaohongshu">小红书</option>
@@ -41,6 +43,10 @@ h2{font-size:16px;color:#666;margin-bottom:20px}
 <option value="x">X（原Twitter）</option>
 <option value="youtube">YouTube</option>
 <option value="bilibili">B站</option>
+<option value="zhihu">知乎</option>
+<option value="douban">豆瓣</option>
+<option value="dingtalk">钉钉</option>
+<option value="pinduoduo">拼多多</option>
 <option value="mastodon">Mastodon</option>
 </select>
 
@@ -55,16 +61,32 @@ h2{font-size:16px;color:#666;margin-bottom:20px}
 <div class="desc" id="desc"></div>
 </div>
 
+<div class="foot-ext">
+<h3 style="font-size:16px;margin-bottom:12px;">FRI V1.0 评分依据 & 运行规则</h3>
+<p><strong>1. 固定计算公式</strong><br>
+FRI = 恐惧制造强度(FMI)×1.5 + 解药垄断程度(RMD)×1.2 + 用户锁定深度(ULD)×1.0</p>
+<p><strong>2. 打分依据来源</strong><br>
+内容抽样研判、平台规则文本分析、替代方案数量统计、账号数据导出实测、用户迁移成本评估。</p>
+<p><strong>3. 版本与更新机制</strong><br>
+当前版本：<strong>FRI V1.0 稳定版</strong>｜数据周期：2026 Q2<br>
+官方规则：按季度定期复核打分、更新解读，保持指数连续性与客观性。</p>
+
+<h3 style="font-size:16px;margin:16px 0 12px;">用户反馈与迭代计划</h3>
+<p>本指数现阶段维持 V1.0 持续运营，暂不超前开发高阶版本。<br>
+可反馈：需要新增测评平台、打分修正建议、功能需求（榜单/对比/趋势）。<br>
+所有用户反馈，将作为<strong>是否开发 FRI V2.0</strong>的唯一决策依据。</p>
+</div>
+
 <div class="foot">
 © 2026 Wen Shiyu · 怕的政治经济学<br>
-SSRN：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6595544<br>
-FRI V1.0 可验证 · 可复用 · 可引用
+SSRN：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6595544
 </div>
 </div>
 
 <script>
 const d={
 tiktok:{fri:32.3,lev:"extreme",txt:"极高恐惧收租",fmi:9,rmd:9,uld:8,desc:"TikTok通过限流、封号、爆款焦虑制造恐惧，垄断流量与保护服务，创作者粉丝不可迁移，属于典型云佃农模式。"},
+douyin:{fri:30.6,lev:"high",txt:"高恐惧收租",fmi:8,rmd:8,uld:9,desc:"抖音依靠流量算法、隐性限流、封号焦虑制造持续恐惧，创作者粉丝与收益完全绑定平台，迁移成本极高，恐惧收租强度突出。"},
 mp:{fri:30.3,lev:"high",txt:"高恐惧收租",fmi:7,rmd:9,uld:9,desc:"微信公众号以删文、限流、流量垄断制造恐惧，粉丝与阅读量完全锁死，作者高度依赖平台生态。"},
 ins:{fri:29.6,lev:"high",txt:"高恐惧收租",fmi:8,rmd:8,uld:8,desc:"Instagram通过焦虑社交、曝光压力制造恐惧，账号权重与流量由平台垄断，用户关系不可迁移。"},
 xiaohongshu:{fri:28.4,lev:"high",txt:"高恐惧收租",fmi:8,rmd:7,uld:8,desc:"小红书以焦虑种草、流量焦虑、违规风险制造恐惧，商业变现高度依赖平台。"},
@@ -72,6 +94,10 @@ wechat:{fri:28.0,lev:"high",txt:"高恐惧收租",fmi:4,rmd:10,uld:10,desc:"微�
 x:{fri:25.9,lev:"mid",txt:"中高恐惧收租",fmi:7,rmd:7,uld:7,desc:"X以争议内容、热度算法驱动情绪，但用户迁移成本中等，垄断性弱于封闭平台。"},
 youtube:{fri:24.4,lev:"mid",txt:"中等恐惧收租",fmi:6,rmd:7,uld:7,desc:"YouTube以推荐算法制造焦虑，但内容生态相对开放，垄断强度中等。"},
 bilibili:{fri:20.7,lev:"low",txt:"低恐惧收租",fmi:5,rmd:6,uld:7,desc:"B站内容氛围克制，恐惧制造较弱，用户锁定中等，属于低收租平台。"},
+zhihu:{fri:23.7,lev:"mid",txt:"中高恐惧收租",fmi:7,rmd:6,uld:6,desc:"知乎通过舆论审判、内容限流、账号处罚制造精神恐惧，同类替代社区有限，长期内容沉淀形成中等用户锁定。"},
+douban:{fri:20.0,lev:"low",txt:"低恐惧收租",fmi:6,rmd:5,uld:5,desc:"豆瓣以内容审查规则形成温和恐惧约束，行业替代性较强，账号资产迁移损失有限，整体恐惧收租压力偏低。"},
+dingtalk:{fri:24.9,lev:"mid",txt:"中高恐惧收租",fmi:7,rmd:7,uld:6,desc:"钉钉围绕考勤、绩效考核、组织管控打造职场恐惧体系，企业端工具垄断性强，个人用户可替代空间中等。"},
+pinduoduo:{fri:26.2,lev:"high",txt:"高恐惧收租",fmi:8,rmd:6,uld:7,desc:"拼多多以低价内卷、规则处罚、权益限制，同时制造消费者与商家双重焦虑，生态绑定与规则锁定明显。"},
 mastodon:{fri:6.2,lev:"tiny",txt:"极低恐惧收租",fmi:2,rmd:1,uld:2,desc:"去中心化平台，不制造恐惧、不解药垄断、数据可迁移，是目前最接近无收租的社交模式。"}
 };
 document.getElementById("p").addEventListener("change",function(){
